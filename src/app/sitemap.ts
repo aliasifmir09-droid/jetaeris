@@ -12,7 +12,7 @@ import { isIndexableBlogPost, isIndexableGuide } from "@/lib/seo-index";
 import { site } from "@/lib/site";
 
 /** Real content refresh stamp for lastmod — update when major content ships. */
-const CONTENT_UPDATED = new Date("2026-11-25T15:00:00.000Z");
+const CONTENT_UPDATED = new Date("2026-12-10T19:00:00.000Z");
 
 /**
  * Quality-first sitemap for a new domain.

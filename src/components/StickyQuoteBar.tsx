@@ -29,7 +29,7 @@ export function StickyQuoteBar() {
             Quotes open now · Bookings {site.bookingOpensLabel}
           </p>
           <p className="mt-0.5 text-sm text-[#f4efe6]/85">
-            Private charter, precisely arranged.
+            Private jet charter, precisely arranged.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

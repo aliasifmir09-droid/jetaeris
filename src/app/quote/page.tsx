@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Request a quote",
+  title: "Request a Private Jet Quote USA",
   description:
-    "Staged USA private jet charter quote with JetAeris—trip basics, preferences, contact, and review. Optional FBO limo.",
+    "Request a USA private jet charter quote with JetAeris—trip, preferences, contact, and review. Optional FBO limo. Quotes open now.",
   alternates: { canonical: "/quote" },
+  openGraph: {
+    title: "Request a Private Jet Quote USA",
+    description:
+      "Staged private jet charter quote—trip basics through review. Named Part 135 carrier before you pay.",
+    url: "/quote",
+    images: [...defaultOgImages],
+  },
 };
 
 export default function QuotePage() {
@@ -16,9 +25,10 @@ export default function QuotePage() {
     <div className="page-hero-wash pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
+          <Breadcrumbs items={[{ name: "Request a quote" }]} />
           <p className="eyebrow">Flight request</p>
           <h1 className="serif mt-4 text-[clamp(2.6rem,5vw,4.2rem)] text-ink">
-            A staged quote—built like a booking desk, not a lead dump.
+            Request a private jet quote—built like a booking desk.
           </h1>
           <p className="lede mt-5 max-w-md">
             Trip basics, passenger details, preferences, then contact and review.

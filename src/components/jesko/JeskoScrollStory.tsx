@@ -206,7 +206,7 @@ export function JeskoScrollStory({ rail }: Props) {
                 data-hero-copy
                 className="display text-[clamp(2rem,4.8vw,3.6rem)] leading-[0.95] text-[#f4efe6]"
               >
-                Private charter,
+                Private jet charter,
                 <br />
                 precisely arranged.
               </h1>
@@ -214,13 +214,16 @@ export function JeskoScrollStory({ rail }: Props) {
                 data-hero-copy
                 className="mt-3 max-w-xl text-[0.98rem] leading-7 text-white/75"
               >
-                Vetted aircraft, clear options, and a responsive concierge desk
-                for travel across the United States.
+                USA private jet charter through vetted Part 135 carriers—clear
+                options and a responsive concierge desk.
               </p>
               <div
                 data-hero-copy
                 className="mt-4 flex flex-wrap items-center gap-3"
               >
+                <Link href="/quote" className="btn btn-light">
+                  Request a quote
+                </Link>
                 <Link href="/routes" className="btn btn-ghost">
                   Explore routes
                 </Link>

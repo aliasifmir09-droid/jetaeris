@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import {
@@ -7,10 +8,11 @@ import {
   aiEntitySummary,
   aiHowToSteps,
 } from "@/lib/ai-booking-facts";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "How to book a private jet with JetAeris",
+  title: "How to Book a Private Jet",
   description:
     "Step-by-step: plan corridor cost bands, request a JetAeris quote, compare Part 135 options, and confirm with the named operating carrier. Quotes open now.",
   alternates: { canonical: "/how-to-book" },
@@ -20,6 +22,13 @@ export const metadata: Metadata = {
     "private jet quote USA",
     "Part 135 charter broker",
   ],
+  openGraph: {
+    title: "How to Book a Private Jet",
+    description:
+      "Clear steps from planning ranges to a named Part 135 carrier confirmation.",
+    url: "/how-to-book",
+    images: [...defaultOgImages],
+  },
 };
 
 export default function HowToBookPage() {
@@ -81,7 +90,7 @@ export default function HowToBookPage() {
 
       <PageHero
         eyebrow="How to book"
-        title="Book a private jet with JetAeris in clear steps."
+        title="How to book a private jet in clear steps."
         body={`${aiEntitySummary} Quotes are open now. Confirmed bookings begin ${site.bookingOpensLabel}.`}
         primaryHref="/quote"
         primaryLabel="Request a quote"
@@ -91,7 +100,8 @@ export default function HowToBookPage() {
 
       <section className="border-b border-[var(--line)] py-16 md:py-24">
         <div className="container max-w-3xl">
-          <ol className="space-y-10">
+          <Breadcrumbs items={[{ name: "How to book" }]} />
+          <ol className="mt-8 space-y-10">
             {aiHowToSteps.map((step, i) => (
               <li key={step.name} className="border-t border-[var(--line)] pt-6">
                 <p className="text-[0.68rem] tracking-[0.18em] text-accent uppercase">

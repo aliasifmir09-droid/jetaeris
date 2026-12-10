@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AircraftCabinExplorer } from "@/components/aircraft/AircraftCabinExplorer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { aircraftCabinExperiences } from "@/lib/aircraft-cabin";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Private jet aircraft & cabin guide | JetAeris",
+  title: "Private Jet Aircraft & Cabin Guide",
   description:
     "See how many seats each private jet class holds and how the cabin looks inside—light through heavy jets—so first-time flyers can choose with clarity.",
   alternates: { canonical: "/aircraft" },
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "first time private jet",
   ],
   openGraph: {
-    title: "Private jet aircraft & cabin guide",
+    title: "Private Jet Aircraft & Cabin Guide",
     description:
       "Interactive seat maps and HD cabin views for light, midsize, super-midsize, and heavy jets.",
     url: "/aircraft",
@@ -67,9 +68,12 @@ export default function AircraftIndexPage() {
         </div>
 
         <div className="container relative pt-32 pb-16 md:pt-40 md:pb-20">
+          <div className="mb-6 [&_nav]:!text-white/70 [&_span.text-ink]:!text-white">
+            <Breadcrumbs items={[{ name: "Aircraft" }]} />
+          </div>
           <p className="eyebrow !text-white/80">Aircraft</p>
           <h1 className="serif mt-4 max-w-4xl text-[clamp(2.6rem,6.2vw,5rem)]">
-            See the cabin. Count the seats. Decide with confidence.
+            Private jet aircraft & cabin guide—count the seats.
           </h1>
           <p className="mt-6 max-w-2xl text-[1.08rem] leading-8 text-white/85">
             First time flying private? Compare light through heavy jet classes

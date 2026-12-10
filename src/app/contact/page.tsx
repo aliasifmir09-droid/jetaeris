@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact us",
+  title: "Contact JetAeris Charter Desk",
   description: `Contact ${site.legalName} (JetAeris) at ${site.phoneDisplay} or ${site.email}. Office: ${site.address.display}. Private jet charter, empty legs, and FBO limo.`,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact JetAeris Charter Desk",
+    description: `Call ${site.phoneDisplay} or email ${site.email} for USA private jet charter quotes.`,
+    url: "/contact",
+    images: [...defaultOgImages],
+  },
 };
 
 export default function ContactPage() {
@@ -15,9 +23,10 @@ export default function ContactPage() {
     <div className="page-hero-wash pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
+          <Breadcrumbs items={[{ name: "Contact" }]} />
           <p className="eyebrow">Contact</p>
           <h1 className="serif mt-4 text-[clamp(2.6rem,5vw,4.2rem)] text-ink">
-            Talk to the JetAeris desk
+            Contact the JetAeris private jet charter desk
           </h1>
           <p className="lede mt-5 max-w-md">
             Flight requests, limo coordination, partnerships, and press—reach{" "}

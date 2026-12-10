@@ -41,6 +41,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  trailingSlash: false,
+  async redirects() {
+    return [
+      // Canonical host: apex → www (Vercel should also attach both domains)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "jetaeris.com" }],
+        destination: "https://www.jetaeris.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -53,6 +65,15 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/og-image.jpg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

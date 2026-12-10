@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JeskoScrollStory } from "@/components/jesko/JeskoScrollStory";
@@ -5,7 +6,26 @@ import { PlanningEstimator } from "@/components/PlanningEstimator";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { routes } from "@/lib/content";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: site.seoTitle },
+  description: site.seoDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: site.seoTitle,
+    description: site.seoDescription,
+    url: "/",
+    images: [...defaultOgImages],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seoTitle,
+    description: site.seoDescription,
+    images: [defaultOgImages[0].url],
+  },
+};
 
 export default function HomePage() {
   const railItems = routes.slice(0, 12).map((r) => `${r.from} → ${r.to}`);
@@ -89,6 +109,9 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/how-to-book" className="btn btn-primary">
+              How to book
+            </Link>
             <Link href="/safety" className="btn btn-line">
               Safety & carrier verification
             </Link>
@@ -147,6 +170,17 @@ export default function HomePage() {
                 </p>
               </Link>
             ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/aircraft" className="btn btn-line">
+              Aircraft & cabins
+            </Link>
+            <Link href="/charter" className="btn btn-line">
+              Charter by city
+            </Link>
+            <Link href="/faq" className="btn btn-line">
+              FAQ
+            </Link>
           </div>
         </div>
       </ScrollReveal>

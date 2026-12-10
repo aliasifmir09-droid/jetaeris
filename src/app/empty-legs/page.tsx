@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
+import { defaultOgImages } from "@/lib/seo";
 import { emptyLegs, emptyLegsUpdatedAt } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Empty legs USA",
+  title: "Empty Leg Flights USA",
   description:
     "USA private jet empty legs with JetAeris—statused one-way positioning flights with last-updated timestamps, subject to operator confirmation.",
   alternates: { canonical: "/empty-legs" },
+  openGraph: {
+    title: "Empty Leg Flights USA",
+    description:
+      "One-way private jet positioning flights with live status—request when timing aligns.",
+    url: "/empty-legs",
+    images: [...defaultOgImages],
+  },
 };
 
 const statusLabel: Record<(typeof emptyLegs)[number]["status"], string> = {
@@ -26,7 +35,7 @@ export default function EmptyLegsPage() {
     <>
       <PageHero
         eyebrow="Empty legs"
-        title="One-way positioning. Serious savings when timing aligns."
+        title="Empty leg flights USA—savings when timing aligns."
         body="Empty legs are aircraft already moving. Status changes quickly. Every listing below shows availability state and is subject to operator confirmation—we never invent live inventory."
         primaryLabel="Request a quote"
         secondaryHref="/guides/empty-leg-flights-explained"
@@ -37,10 +46,13 @@ export default function EmptyLegsPage() {
 
       <section className="border-b border-[var(--line)] bg-white/40 py-5">
         <div className="container flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
-          <p>
-            Board last updated:{" "}
-            <span className="text-ink">{emptyLegsUpdatedAt}</span>
-          </p>
+          <div>
+            <Breadcrumbs items={[{ name: "Empty legs" }]} />
+            <p>
+              Board last updated:{" "}
+              <span className="text-ink">{emptyLegsUpdatedAt}</span>
+            </p>
+          </div>
           <p>Prices and holds require live operator confirmation.</p>
         </div>
       </section>

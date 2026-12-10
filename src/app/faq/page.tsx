@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { faqCategories, faqItems } from "@/lib/faq";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ & Q&A · Private jet charter",
+  title: "Private Jet Charter FAQ",
   description: `Frequently asked questions about ${site.legalName} private jet charter, empty legs, limo transfers, pricing, safety, and booking.`,
   alternates: { canonical: "/faq" },
+  openGraph: {
+    title: "Private Jet Charter FAQ",
+    description:
+      "Booking, cost, empty legs, aircraft, limo, safety, and company answers for JetAeris travelers.",
+    url: "/faq",
+    images: [...defaultOgImages],
+  },
 };
 
 export default function FaqPage() {
@@ -16,7 +25,7 @@ export default function FaqPage() {
     <>
       <PageHero
         eyebrow="Q&A"
-        title="Answers that help travelers—and search engines—understand JetAeris."
+        title="Private jet charter FAQ—straight answers for travelers."
         body="Straight questions on booking, cost, empty legs, aircraft, limo, safety, and company details for Jet Aeris Inc."
         primaryHref="/quote"
         secondaryHref="/contact"
@@ -24,6 +33,9 @@ export default function FaqPage() {
       />
 
       <section className="pb-16 md:pb-24">
+        <div className="container pb-6">
+          <Breadcrumbs items={[{ name: "FAQ" }]} />
+        </div>
         <div className="container flex flex-wrap gap-2 pb-10">
           {faqCategories.map((cat) => (
             <a

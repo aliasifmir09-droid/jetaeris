@@ -5,6 +5,7 @@ import { SitePreloader } from "@/components/SitePreloader";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -54,11 +55,17 @@ export const metadata: Metadata = {
     siteName: site.legalName,
     title: site.seoTitle,
     description: site.seoDescription,
+    images: [...defaultOgImages],
   },
   twitter: {
     card: "summary_large_image",
     title: site.seoTitle,
     description: site.seoDescription,
+    images: [defaultOgImages[0].url],
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   robots: {
     index: true,
@@ -67,6 +74,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: site.url,
     types: {
+      "application/rss+xml": [
+        { url: "/blog/rss.xml", title: "JetAeris Blog RSS" },
+      ],
       "text/plain": [
         { url: "/llms.txt", title: "llms.txt" },
         { url: "/llms-full.txt", title: "llms-full.txt" },
@@ -91,6 +101,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     brand: { "@type": "Brand", name: site.name },
     slogan: site.tagline,
     url: site.url,
+    logo: `${site.url}/og-image.jpg`,
+    image: `${site.url}/og-image.jpg`,
     email: site.email,
     ...(site.phoneDisplay ? { telephone: site.phoneDisplay } : {}),
     description: site.description,

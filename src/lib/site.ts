@@ -5,7 +5,7 @@ export const site = {
   legalName: "Jet Aeris Inc",
   domain: "jetaeris.com",
   url: "https://www.jetaeris.com",
-  tagline: "Private charter, precisely arranged",
+  tagline: "Private jet charter, precisely arranged",
   /** Public launch of confirmed booking workflow — quoting remains available now. */
   bookingOpensDate: "2027-04-01",
   bookingOpensLabel: "1 April 2027",
@@ -54,7 +54,7 @@ export const site = {
     name: "JetAeris Aviation Desk",
     role: "Editorial review · operations desk",
   },
-  priceGuidanceUpdated: "November 23, 2026",
+  priceGuidanceUpdated: "December 10, 2026",
 } as const;
 
 export const nav = [
@@ -137,9 +137,9 @@ export const emptyLegs: EmptyLeg[] = [
     window: "13:00–17:00 ET",
     aircraft: "Citation XLS+ (representative)",
     seats: "Up to 8",
-    status: "available",
-    note: "One-way positioning · subject to operator confirmation",
-    priceLabel: "Request current quote",
+    status: "expired",
+    note: "Window closed · archived for reference",
+    priceLabel: "Request similar corridor",
   },
   {
     id: "el-2",
@@ -150,9 +150,9 @@ export const emptyLegs: EmptyLeg[] = [
     window: "14:00–19:00 PT",
     aircraft: "Phenom 300 (representative)",
     seats: "Up to 7",
-    status: "available",
-    note: "Afternoon departure window · verify live before hold",
-    priceLabel: "Request current quote",
+    status: "expired",
+    note: "Window closed · archived for reference",
+    priceLabel: "Request similar corridor",
   },
   {
     id: "el-3",
@@ -180,6 +180,32 @@ export const emptyLegs: EmptyLeg[] = [
     note: "Sunday positioning · flexible ±3 hours",
     priceLabel: "Request current quote",
   },
+  {
+    id: "el-5",
+    from: "Teterboro (TEB)",
+    to: "Miami-Opa Locka (OPF)",
+    date: "Dec 18, 2026",
+    dateIso: "2026-12-18",
+    window: "11:00–16:00 ET",
+    aircraft: "Citation XLS+ (representative)",
+    seats: "Up to 8",
+    status: "available",
+    note: "Pre-holiday South Florida positioning · subject to operator confirmation",
+    priceLabel: "Request current quote",
+  },
+  {
+    id: "el-6",
+    from: "Van Nuys (VNY)",
+    to: "Scottsdale (SDL)",
+    date: "Dec 20, 2026",
+    dateIso: "2026-12-20",
+    window: "13:00–18:00 PT",
+    aircraft: "Phenom 300 (representative)",
+    seats: "Up to 7",
+    status: "available",
+    note: "Weekend West positioning · verify live before hold",
+    priceLabel: "Request current quote",
+  },
 ];
 
-export const emptyLegsUpdatedAt = "November 23, 2026 · 14:00 ET";
+export const emptyLegsUpdatedAt = "December 10, 2026 · 14:00 ET";
